@@ -1,0 +1,24 @@
+# claude-rc: one `claude remote-control` server per configured directory.
+# Instance name = project name in ~/.config/claude-rc/config.toml. Managed with `claude-rc`.
+[Unit]
+Description=Claude Remote Control server: %i
+PartOf=claude-rc.target
+# Never give up: a server that cannot reach Anthropic or lost its login keeps retrying,
+# with the delay growing to RestartMaxDelaySec.
+StartLimitIntervalSec=0
+
+[Service]
+Type=exec
+ExecStart=@EXEC_START@
+SyslogIdentifier=claude-rc@%i
+Restart=always
+RestartSec=5s
+RestartSteps=8
+RestartMaxDelaySec=5min
+# claude-rc exits 78 for a configuration problem (unknown project, missing folder):
+# restarting cannot fix that, so systemd stops trying until the next start or sync.
+RestartPreventExitStatus=78
+TimeoutStopSec=30s
+
+[Install]
+WantedBy=claude-rc.target

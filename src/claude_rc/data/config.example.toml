@@ -1,0 +1,55 @@
+# claude-rc configuration: ~/.config/claude-rc/config.toml
+#
+# Every [[project]] below gets its own `claude remote-control` server, running as the systemd
+# user service claude-rc@<name>.service. They start at boot (with linger) and restart on failure.
+# After editing this file run:  claude-rc sync
+
+[defaults]
+# How a server runs the sessions you start from claude.ai/code or the Claude app:
+#   "same-dir"  all sessions share the folder (Claude Code's default)
+#   "worktree"  every new session gets its own git worktree (git repositories only)
+#   "session"   a single session; when it ends the server exits and systemd starts a fresh one
+spawn = "same-dir"
+
+# Max concurrent sessions per server (same-dir and worktree).
+capacity = 32
+
+# Pre-create an empty session every time a server starts. Off: the folder still appears on
+# claude.ai/code and you start sessions there on demand, and restarts or reboots don't leave
+# empty sessions behind.
+create_session_in_dir = false
+
+# Permission mode for new sessions: acceptEdits, auto, bypassPermissions, default, dontAsk, plan.
+# "" leaves it to the project's and your own Claude Code settings.
+permission_mode = ""
+
+# Prefix for auto-generated session names. "" = Claude Code's default (the hostname).
+name_prefix = ""
+
+# JSON settings file for new sessions (--settings). "" = none.
+settings = ""
+
+# Extra flags appended to `claude remote-control`, e.g. ["--chrome"].
+extra_args = []
+
+# Start through your login shell (bash -l), so servers and their sessions get the same PATH and
+# variables as in a terminal. false: systemd's bare environment.
+login_shell = true
+
+# Path to the claude binary. "" = found on PATH (~/.local/bin/claude for the native install).
+claude = ""
+
+# Extra environment variables for every server and its sessions.
+[defaults.env]
+# EXAMPLE = "value"
+
+# -----------------------------------------------------------------------------------------------
+# Projects. `dir` is required; `name` (letters, digits, . _ -) defaults to the folder name and is
+# the service instance name. Any key from [defaults] can be set per project to override it, and
+# `enabled = false` keeps an entry here without running it. `claude-rc add DIR` appends one.
+#
+# [[project]]
+# dir = "~/Projects/example"
+# name = "example"
+# spawn = "worktree"
+# permission_mode = "acceptEdits"

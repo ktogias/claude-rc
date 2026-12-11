@@ -1,0 +1,6 @@
+# claude-rc: groups every claude-rc@<name>.service; enabled instances start with it.
+[Unit]
+Description=Claude Remote Control servers (claude-rc)
+
+[Install]
+WantedBy=default.target

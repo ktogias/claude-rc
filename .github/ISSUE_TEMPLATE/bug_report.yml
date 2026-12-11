@@ -1,0 +1,40 @@
+name: Bug report
+description: Something in claude-rc does not work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. For a vulnerability, use private reporting instead (see SECURITY.md).
+        Problems with Claude Code itself belong in anthropics/claude-code.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. claude-rc add ~/x\n2. ..."
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Output of `claude-rc doctor` and `claude-rc status -v`
+      description: Remove anything private (folder names, account details).
+      render: text
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant lines from `claude-rc logs NAME`
+      render: text
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: "claude-rc 0.1.0, Claude Code 2.1.345, systemd 257, Python 3.13, Fedora 45"
+    validations:
+      required: true

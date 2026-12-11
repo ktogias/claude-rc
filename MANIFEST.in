@@ -1,0 +1,4 @@
+include CHANGELOG.md CONTRIBUTING.md SECURITY.md SUPPORT.md CODE_OF_CONDUCT.md install.sh uv.lock build-constraints.txt
+graft docs
+graft tests
+global-exclude __pycache__ *.py[cod]
