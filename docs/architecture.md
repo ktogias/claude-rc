@@ -79,8 +79,9 @@ pip, a virtualenv), and the service runs exactly the code the CLI runs.
 **Plans are pure.** `plan_sync` maps (config, observations) to actions, so every reconciliation
 decision is unit-tested and can be shown with `--dry-run` before it runs.
 
-**Never end live sessions silently.** Stopping or restarting a server ends its sessions, so every
-command that would do that checks for them first and requires `--force`.
+**Protect live sessions.** Stopping or restarting a server interrupts its sessions. Every command
+that would do that checks for them first and requires `--force`. The default startup session lets
+Claude Code recover the environment and its sessions when systemd brings the server back.
 
 **The config is trusted only if only you can change it.** It decides what runs as you, so it is
 checked like `~/.ssh/config`.

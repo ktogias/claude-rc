@@ -6,6 +6,12 @@ All notable changes are listed here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Enable Claude Code's session recovery by default so restarting a managed server can recover its
+  Remote Control environment and sessions. The 0.1.0 example set `create_session_in_dir = false`,
+  which archives sessions on shutdown. Existing configs can set it to `true` or use the new default.
+
 ## [0.1.0] - 2026-12-11
 
 First release.

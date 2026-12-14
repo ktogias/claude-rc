@@ -14,10 +14,9 @@ spawn = "same-dir"
 # Max concurrent sessions per server (same-dir and worktree).
 capacity = 32
 
-# Pre-create an empty session every time a server starts. Off: the folder still appears on
-# claude.ai/code and you start sessions there on demand, and restarts or reboots don't leave
-# empty sessions behind.
-create_session_in_dir = false
+# Let Claude Code open a session when the server starts so it can recover the same environment
+# and its sessions on restart. Set false for on-demand sessions that are archived on shutdown.
+create_session_in_dir = true
 
 # Permission mode for new sessions: acceptEdits, auto, bypassPermissions, default, dontAsk, plan.
 # "" leaves it to the project's and your own Claude Code settings.

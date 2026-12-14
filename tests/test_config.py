@@ -41,6 +41,12 @@ def test_example_config_is_valid_and_empty() -> None:
     assert parse_config(data_text("config.example.toml")).projects == ()
 
 
+def test_example_config_enables_session_recovery() -> None:
+    example = data_text("config.example.toml")
+    project = parse_config(example + '\n[[project]]\ndir = "/srv/demo"\n').projects[0]
+    assert "--create-session-in-dir" in project.server_args()
+
+
 def test_defaults_and_overrides(home: Path) -> None:
     one, two, three = parse_config(CONFIG).projects
     assert (one.name, one.dir, one.capacity, one.spawn) == ("one", f"{home}/p/one", 8, "same-dir")
@@ -67,7 +73,7 @@ def test_server_args_same_dir() -> None:
         "same-dir",
         "--capacity",
         "8",
-        "--no-create-session-in-dir",
+        "--create-session-in-dir",
         "--permission-mode",
         "acceptEdits",
     ]
@@ -89,8 +95,9 @@ def test_server_args_session_mode_and_extras(home: Path) -> None:
     ]
 
 
-def test_server_args_create_session() -> None:
-    assert "--create-session-in-dir" in make_project(create_session_in_dir=True).server_args()
+def test_server_args_can_opt_out_of_session_recovery() -> None:
+    project = parse_config('[[project]]\ndir = "/srv/demo"\ncreate_session_in_dir = false\n').projects[0]
+    assert "--no-create-session-in-dir" in project.server_args()
 
 
 @pytest.mark.parametrize(

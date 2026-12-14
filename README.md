@@ -32,6 +32,7 @@ systemd user service per folder and watches over them:
 - **A chosen list of folders**, each with its own options (spawn mode, capacity, permission mode,
   environment).
 - **Starts at boot** (with linger), **restarts on failure** with growing back-off, never gives up.
+- **Recovers Remote Control sessions** on restart within Claude Code's resume window.
 - **The server is the service's main process**: no tmux, no wrapper loop, logs in the journal.
 - **Same environment as your terminal**: servers start through your login shell, so sessions find
   the same tools on PATH.
@@ -93,7 +94,7 @@ Plain systemd works too: `systemctl --user status 'claude-rc@*'`,
 [defaults]
 spawn = "same-dir"              # same-dir | worktree | session
 capacity = 32                   # max concurrent sessions per server
-create_session_in_dir = false   # don't leave an empty session behind at every (re)start
+create_session_in_dir = true    # enables session recovery across server restarts
 permission_mode = ""            # "" = the project's and your own Claude Code settings
 login_shell = true              # start through `bash -l`, like a terminal
 
@@ -120,12 +121,12 @@ details and the design decisions.
 
 Good to know:
 
-- **Restarting or stopping a server ends its sessions.** Their conversations stay in Claude Code's
-  history.
-- **After a hard kill or a power cut** Anthropic still lists the old server as connected for a few
-  minutes, and a new one is refused until that expires (about 4 minutes in testing). claude-rc keeps
-  retrying, and `claude-rc status` shows the reason meanwhile. A normal stop or reboot signs out at
-  once.
+- **Sessions are offline while their server is stopped.** With the default
+  `create_session_in_dir = true`, Claude Code can resume the same environment and its sessions when
+  the service comes back, within its [resume window](https://code.claude.com/docs/en/remote-control#resume-sessions-after-stopping-the-server)
+  of about four hours. Local conversations stay in Claude Code's history.
+- **After a hard kill or a power cut** Anthropic may still list the old server as connected for a
+  few minutes. claude-rc keeps retrying, and `claude-rc status` shows the reason meanwhile.
 - **claude-rc relies on what Claude Code prints and on its command lines** (the `Environment ID`
   line, the `--sdk-url` flag of sessions). A Claude Code release can change these.
   [docs/troubleshooting.md](docs/troubleshooting.md) says what to check.

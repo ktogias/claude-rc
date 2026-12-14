@@ -92,7 +92,8 @@ OPTIONS: Mapping[str, Option] = {
     "enabled": Option(True, _is_bool),
     "spawn": Option("same-dir", _one_of(*SPAWN_MODES)),
     "capacity": Option(32, _is_positive_int),
-    "create_session_in_dir": Option(False, _is_bool),
+    # Claude Code needs the startup session to preserve the environment across restarts.
+    "create_session_in_dir": Option(True, _is_bool),
     "permission_mode": Option("", _one_of("", *PERMISSION_MODES)),
     "name_prefix": Option("", _is_str),
     "settings": Option("", _is_optional_path),
